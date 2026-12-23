@@ -1,0 +1,83 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --font-sans: var(--font-sans);
+  --font-heading: var(--font-judul);
+
+  --color-promo: var(--promo);
+  --color-promo-teks: var(--promo-teks);
+  --color-kopi: var(--kopi);
+  --color-butter: var(--butter);
+  --color-sukses: var(--sukses);
+  --color-sukses-latar: var(--sukses-latar);
+}
+
+:root {
+  --background: #fff6e9;
+  --foreground: #2e1d14;
+  --card: #fffcf6;
+  --card-foreground: #2e1d14;
+  --popover: #fffcf6;
+  --popover-foreground: #2e1d14;
+  --primary: #7a4a23;
+  --primary-foreground: #fffcf6;
+  --secondary: #f4e5d1;
+  --secondary-foreground: #5c3718;
+  --muted: #f4e5d1;
+  --muted-foreground: #6f5a4b;
+  --accent: #f4e5d1;
+  --accent-foreground: #2e1d14;
+  --destructive: #9b2c22;
+  --border: #ecdcc5;
+  --input: #ecdcc5;
+  --ring: #7a4a23;
+
+  /* Warna khusus tema Sisarasa. */
+  --promo: #e8742b;
+  --promo-teks: #a8441a;
+  --kopi: #3b261b;
+  --butter: #f4c76b;
+  --sukses: #2c5f3f;
+  --sukses-latar: #e1ecdf;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+}
+
+/* Kelas utilitas yang dipakai bersama oleh semua anggota. */
+@utility wadah {
+  @apply mx-auto w-full max-w-6xl px-4 md:px-6;
+}
+
+@utility kartu {
+  @apply rounded-2xl border border-border bg-card p-5;
+}
+
+@utility isian {
+  @apply w-full rounded-lg border border-input bg-card px-3 py-2.5 text-sm outline-none focus-visible:ring-3 focus-visible:ring-ring/40;
+}
+
+@utility label-kecil {
+  @apply text-xs font-semibold tracking-wide text-promo-teks uppercase;
+}
