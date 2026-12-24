@@ -17,8 +17,8 @@ model User {
   createdAt     DateTime  @default(now())
   updatedAt     DateTime  @updatedAt
   sessions      Session[]
-  accounts      Account[]
-
+  accounts Account[]
+  alamat Alamat[]
   @@map("user")
 }
 
@@ -120,4 +120,19 @@ model PromoProduk {
   produk   Produk @relation(fields: [produkId], references: [id], onDelete: Cascade)
 
   @@id([promoId, produkId])
+}
+model Alamat {
+ id Int @id @default(autoincrement())
+ userId String
+ label String // "Rumah", "Kos", "Kantor"
+ penerima String
+ noHp String
+ provinsi String
+ kota String
+ kecamatan String
+ detail String
+ utama Boolean @default(false)
+ user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+ createdAt DateTime @default(now())
+ @@index([userId])
 }
