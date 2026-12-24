@@ -18,6 +18,8 @@ model User {
   updatedAt     DateTime  @updatedAt
   sessions      Session[]
   accounts      Account[]
+  alamat        Alamat[]
+  ulasan        Ulasan[]
 
   @@map("user")
 }
@@ -95,9 +97,9 @@ model Produk {
   kategoriId Int
   kategori   Kategori      @relation(fields: [kategoriId], references: [id], onDelete: Restrict)
   promo      PromoProduk[]
-
-  createdAt DateTime @default(now())
-  updatedAt DateTime @updatedAt
+  ulasan     Ulasan[]
+  createdAt  DateTime      @default(now())
+  updatedAt  DateTime      @updatedAt
 
   @@index([kategoriId])
 }
@@ -120,4 +122,37 @@ model PromoProduk {
   produk   Produk @relation(fields: [produkId], references: [id], onDelete: Cascade)
 
   @@id([promoId, produkId])
+}
+
+model Alamat {
+  id        Int      @id @default(autoincrement())
+  label     String
+  penerima  String
+  telepon   String
+  provinsi  String
+  kota      String
+  kecamatan String
+  kodePos   String
+  detail    String
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([userId])
+}
+
+model Ulasan {
+  id        Int      @id @default(autoincrement())
+  rating    Int // 1 sampai 5, dicek di server
+  isi       String
+  userId    String
+  produkId  Int
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  produk    Produk   @relation(fields: [produkId], references: [id], onDelete: Cascade)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@unique([userId, produkId])
+  @@index([produkId])
 }
