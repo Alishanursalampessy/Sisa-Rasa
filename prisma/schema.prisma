@@ -67,4 +67,57 @@ model Verification {
 
   @@index([identifier])
   @@map("verification")
-} 
+}
+
+enum StatusProduk {
+  DRAFT
+  TERBIT
+}
+
+model Kategori {
+  id        Int      @id @default(autoincrement())
+  nama      String   @unique
+  slug      String   @unique
+  produk    Produk[]
+  createdAt DateTime @default(now())
+}
+
+model Produk {
+  id         Int           @id @default(autoincrement())
+  nama       String
+  slug       String        @unique
+  deskripsi  String
+  harga      Int // rupiah, tanpa desimal
+  stok       Int           @default(0)
+  fotoUrl    String?
+  fotoPath   String? // path file di Supabase Storage, untuk dihapus
+  status     StatusProduk  @default(DRAFT)
+  kategoriId Int
+  kategori   Kategori      @relation(fields: [kategoriId], references: [id], onDelete: Restrict)
+  promo      PromoProduk[]
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([kategoriId])
+}
+
+model Promo {
+  id           Int           @id @default(autoincrement())
+  nama         String
+  persenDiskon Int // 1 sampai 90, dicek di server
+  jamMulai     String        @default("06:00") // jam WIB
+  jamSelesai   String        @default("09:00") // tidak termasuk
+  aktif        Boolean       @default(true)
+  produk       PromoProduk[]
+  createdAt    DateTime      @default(now())
+}
+
+model PromoProduk {
+  promoId  Int
+  produkId Int
+  promo    Promo  @relation(fields: [promoId], references: [id], onDelete: Cascade)
+  produk   Produk @relation(fields: [produkId], references: [id], onDelete: Cascade)
+
+  @@id([promoId, produkId])
+}
