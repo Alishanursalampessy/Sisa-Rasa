@@ -5,7 +5,7 @@ import { bolehBatal, statusBerikutnya } from "@/lib/status";
 import { skemaProduk } from "@/lib/validasi/produk";
 import { skemaPromo } from "@/lib/validasi/promo";
 const roti = { nama: "Croissant Madu", deskripsi: "Renyah", harga: 29000, stok: 16, kategoriId: 1 };
-const pesan = (skema, data) => skema.safeParse(data).error ? .issues[0].message;
+const pesan = (skema, data) => skema.safeParse(data).error?.issues[0].message;
 describe("validasi", () => {
     test("roti yang lengkap diterima", () => {
         expect(skemaProduk.safeParse(roti).success).toBe(true);
