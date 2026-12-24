@@ -8,24 +8,21 @@ datasource db {
 }
 
 model User {
-  id            String    @id
+  id            String          @id
   name          String
-  email         String    @unique
-  emailVerified Boolean   @default(false)
+  email         String          @unique
+  emailVerified Boolean         @default(false)
   image         String?
-  role          String    @default("pembeli") // "pembeli" atau "admin"
-  createdAt     DateTime  @default(now())
-  updatedAt     DateTime  @updatedAt
+  role          String          @default("pembeli") // "pembeli" atau "admin"
+  createdAt     DateTime        @default(now())
+  updatedAt     DateTime        @updatedAt
   sessions      Session[]
-<<<<<<< HEAD
-  accounts Account[]
-  alamat Alamat[]
-=======
   accounts      Account[]
   alamat        Alamat[]
   ulasan        Ulasan[]
+  keranjang     ItemKeranjang[]
+  pesanan       Pesanan[]
 
->>>>>>> 47a8adb18ec44d3947854778f93cd6e87a75ed99
   @@map("user")
 }
 
@@ -90,21 +87,23 @@ model Kategori {
 }
 
 model Produk {
-  id         Int           @id @default(autoincrement())
+  id         Int             @id @default(autoincrement())
   nama       String
-  slug       String        @unique
+  slug       String          @unique
   deskripsi  String
   harga      Int // rupiah, tanpa desimal
-  stok       Int           @default(0)
+  stok       Int             @default(0)
   fotoUrl    String?
   fotoPath   String? // path file di Supabase Storage, untuk dihapus
-  status     StatusProduk  @default(DRAFT)
+  status     StatusProduk    @default(DRAFT)
   kategoriId Int
-  kategori   Kategori      @relation(fields: [kategoriId], references: [id], onDelete: Restrict)
+  kategori   Kategori        @relation(fields: [kategoriId], references: [id], onDelete: Restrict)
   promo      PromoProduk[]
   ulasan     Ulasan[]
-  createdAt  DateTime      @default(now())
-  updatedAt  DateTime      @updatedAt
+  keranjang  ItemKeranjang[]
+  dipesan    ItemPesanan[]
+  createdAt  DateTime        @default(now())
+  updatedAt  DateTime        @updatedAt
 
   @@index([kategoriId])
 }
@@ -128,22 +127,6 @@ model PromoProduk {
 
   @@id([promoId, produkId])
 }
-<<<<<<< HEAD
-model Alamat {
- id Int @id @default(autoincrement())
- userId String
- label String // "Rumah", "Kos", "Kantor"
- penerima String
- noHp String
- provinsi String
- kota String
- kecamatan String
- detail String
- utama Boolean @default(false)
- user User @relation(fields: [userId], references: [id], onDelete: Cascade)
- createdAt DateTime @default(now())
- @@index([userId])
-=======
 
 model Alamat {
   id        Int      @id @default(autoincrement())
@@ -176,5 +159,59 @@ model Ulasan {
 
   @@unique([userId, produkId])
   @@index([produkId])
->>>>>>> 47a8adb18ec44d3947854778f93cd6e87a75ed99
+}
+
+enum StatusPesanan {
+  DIBUAT
+  DIPROSES
+  DIKIRIM
+  SIAP_DIAMBIL
+  SELESAI
+  DIBATALKAN
+}
+
+model ItemKeranjang {
+  id        Int      @id @default(autoincrement())
+  jumlah    Int      @default(1)
+  userId    String
+  produkId  Int
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  produk    Produk   @relation(fields: [produkId], references: [id], onDelete: Cascade)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@unique([userId, produkId])
+  @@index([userId])
+}
+
+model Pesanan {
+  id         Int           @id @default(autoincrement())
+  kode       String        @unique
+  status     StatusPesanan @default(DIBUAT)
+  total      Int
+  diskon     Int           @default(0)
+  ongkir     Int           @default(0)
+  alamatInfo String? // snapshot alamat pengiriman
+  catatan    String?
+  userId     String
+  user       User          @relation(fields: [userId], references: [id], onDelete: Cascade)
+  items      ItemPesanan[]
+  createdAt  DateTime      @default(now())
+  updatedAt  DateTime      @updatedAt
+
+  @@index([userId])
+}
+
+model ItemPesanan {
+  id          Int     @id @default(autoincrement())
+  jumlah      Int
+  hargaSatuan Int // snapshot harga saat dipesan
+  diskon      Int     @default(0) // snapshot diskon saat dipesan
+  pesananId   Int
+  produkId    Int
+  pesanan     Pesanan @relation(fields: [pesananId], references: [id], onDelete: Cascade)
+  produk      Produk  @relation(fields: [produkId], references: [id], onDelete: Restrict)
+
+  @@index([pesananId])
+  @@index([produkId])
 }
