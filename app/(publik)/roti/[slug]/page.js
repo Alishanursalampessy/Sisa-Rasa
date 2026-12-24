@@ -3,10 +3,12 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ambilRoti } from "@/lib/produk";
 import { getSession } from "@/lib/session";
+import { ambilUlasan } from "@/lib/ulasan";
 import { TombolTambah } from "@/components/keranjang/tombol-tambah";
 import { FotoRoti } from "@/components/roti/foto-roti";
 import { Harga } from "@/components/roti/harga";
 import { kelasTombol } from "@/components/ui/button";
+import { BagianUlasan } from "@/components/ulasan/bagian-ulasan";
 
 const roti = cache(ambilRoti);
 
@@ -23,6 +25,8 @@ export default async function HalamanRoti({ params }) {
   const [data, session] = await Promise.all([roti(slug), getSession()]);
 
   if (!data) notFound();
+
+  const { ulasan, rataRata, jumlah } = await ambilUlasan(data.id);
 
   return (
     <main className="wadah flex flex-1 flex-col gap-5 py-6">
@@ -57,6 +61,8 @@ export default async function HalamanRoti({ params }) {
 
           <p className="text-sm font-semibold text-sukses">
             {data.stok > 0 ? `Tersedia ${data.stok}` : "Stok habis"}
+            {jumlah > 0 &&
+              ` · ★ ${rataRata.toFixed(1).replace(".", ",")} dari ${jumlah} ulasan`}
           </p>
 
           <div className="rounded-xl bg-secondary p-4 text-sm">
@@ -73,6 +79,12 @@ export default async function HalamanRoti({ params }) {
           />
         </div>
       </div>
+
+      <BagianUlasan
+        produkId={data.id}
+        ulasan={ulasan}
+        user={session?.user}
+      />
     </main>
   );
 }
