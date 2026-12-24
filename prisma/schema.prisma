@@ -19,13 +19,10 @@ model User {
   sessions      Session[]
   accounts      Account[]
   alamat        Alamat[]
-<<<<<<< HEAD
   
-=======
   ulasan        Ulasan[]
   keranjang     ItemKeranjang[]
   pesanan       Pesanan[]
->>>>>>> 124fe1cd1fb42766bfd6f254b50c517999d6cae6
 
   @@map("user")
 }
