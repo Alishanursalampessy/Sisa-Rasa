@@ -23,7 +23,7 @@ model User {
 =======
   accounts      Account[]
   alamat        Alamat[]
-  ulasan        Ulasan[]
+  
 
 >>>>>>> 47a8adb18ec44d3947854778f93cd6e87a75ed99
   @@map("user")
