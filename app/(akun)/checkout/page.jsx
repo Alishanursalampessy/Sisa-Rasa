@@ -15,7 +15,6 @@ export default async function HalamanCheckout() {
   const [{ rincian, subtotal, totalDiskon, jamSelesai }, promo, alamat] = await Promise.all([ 
     ambilKeranjang(user.id), 
     ambilPromo(), 
-84 
     prisma.alamat.findMany({ where: { userId: user.id }, orderBy: [{ utama: "desc" }, { id: "asc" }] 
 }), 
   ]); 
