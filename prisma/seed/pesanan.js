@@ -32,27 +32,34 @@ export async function seedPesanan() {
   for (const [i, [email, metode, status, isi, promo]] of PESANAN.entries()) {
     const kode = `SRS-CONTOH-${String(i + 1).padStart(4, "0")}`;
     if (await prisma.pesanan.findUnique({ where: { kode } })) continue;
-    const user = await prisma.user.findUnique({ where: { email } });
-    const item = [];
+
+    const user = await prisma.user.findUnique({
+      where: { email },
+      select: { id: true },
+    });
+    if (!user) continue;
+
+    const items = [];
     for (const [slug, jumlah] of isi) {
-      const roti = await prisma.produk.findUnique({ where: { slug } });
+      const roti = await prisma.produk.findUnique({
+        where: { slug },
+        select: { id: true, harga: true },
+      });
       if (!roti) continue;
       const diskon = promo ? Math.round(roti.harga * 0.2) : 0;
-      item.push({
+      items.push({
         produkId: roti.id,
         jumlah,
         hargaSatuan: roti.harga - diskon,
         diskon,
       });
     }
-    112;
-    if (!user || item.length === 0) continue;
-    const subtotal = item.reduce(
-      (n, r) => n + (r.hargaSatuan + r.diskon) * r.jumlah,
-      0,
-    );
-    const totalDiskon = item.reduce((n, r) => n + r.diskon * r.jumlah, 0);
+    if (items.length === 0) continue;
+
+    const subtotal = items.reduce((n, r) => n + (r.hargaSatuan + r.diskon) * r.jumlah, 0);
+    const totalDiskon = items.reduce((n, r) => n + r.diskon * r.jumlah, 0);
     const ongkir = metode === "DIANTAR" ? 10000 : 0;
+
     await prisma.pesanan.create({
       data: {
         kode,
@@ -67,9 +74,10 @@ export async function seedPesanan() {
           metode === "DIANTAR"
             ? "Rumah: Nadia Putri (081234567890), Jl. Cihapit No. 12, Bandung Wetan, Kota Bandung, Jawa Barat"
             : null,
-        item: { create: item },
+        item: { create: items },
       },
     });
+
     console.log("Pesanan:", kode, status);
   }
 }
