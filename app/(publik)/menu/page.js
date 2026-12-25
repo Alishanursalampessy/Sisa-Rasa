@@ -1,4 +1,5 @@
-import { ambilMenu } from "@/lib/produk";
+import { ambilKategori, ambilMenu } from "@/lib/produk";
+import { FilterMenu } from "@/components/roti/filter-menu";
 import { GridRoti } from "@/components/roti/kartu-roti";
 
 export const metadata = {
@@ -6,8 +7,21 @@ export const metadata = {
   description: "Semua roti Sisarasa, dari roti tawar sampai pastry.",
 };
 
-export default async function HalamanMenu() {
-  const roti = await ambilMenu();
+export default async function HalamanMenu({ searchParams }) {
+  // Kunci yang ditulis dua kali di alamat menjadi array, jadi hanya teks yang dipakai.
+  const teks = (nilai) => (typeof nilai === "string" ? nilai : "");
+  const query = await searchParams;
+  const cari = teks(query.cari).trim();
+  const promo = teks(query.promo);
+
+  const [kategori, roti] = await Promise.all([
+    ambilKategori(),
+    ambilMenu({
+      cari,
+      kategori: teks(query.kategori),
+      promo,
+    }),
+  ]);
 
   return (
     <main className="wadah flex flex-1 flex-col gap-5 py-8">
@@ -18,7 +32,22 @@ export default async function HalamanMenu() {
           Dari roti pagi yang ringan sampai camilan sore.
         </p>
       </div>
-      <GridRoti roti={roti} />
+
+      <FilterMenu kategori={kategori} />
+
+      <p role="status" className="text-sm font-medium">
+        {cari
+          ? `${roti.length} hasil untuk “${cari}”`
+          : `${roti.length} roti ${promo === "pagi" ? "ikut promo pagi" : "tersedia"}`}
+      </p>
+
+      {roti.length > 0 ? (
+        <GridRoti roti={roti} />
+      ) : (
+        <p className="kartu">
+          Tidak ada roti yang cocok. Coba kata lain atau pilih Semua.
+        </p>
+      )}
     </main>
   );
 }

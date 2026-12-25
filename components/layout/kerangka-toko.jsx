@@ -1,28 +1,23 @@
-import { prisma } from "@/lib/prisma";
+import { ambilKeranjang } from "@/lib/keranjang";
 import { getSession } from "@/lib/session";
+import { BarKeranjang } from "@/components/keranjang/bar-keranjang";
 import { Footer } from "@/components/layout/footer";
 import { Header } from "@/components/layout/header";
 import { NavBawah } from "@/components/layout/nav-bawah";
-// Jumlah semua roti di keranjang user yang login, 0 untuk tamu.
-async function hitungKeranjang() {
-  const session = await getSession();
-  if (!session) return 0;
-  const hasil = await prisma.itemKeranjang.aggregate({
-    where: { userId: session.user.id },
-    _sum: { jumlah: true },
-  });
-  return hasil._sum.jumlah ?? 0;
-}
-38;
 // Header, isi halaman, footer, dan nav bawah untuk semua halaman toko.
 export async function KerangkaToko({ children }) {
-  const jumlahKeranjang = await hitungKeranjang();
+  const session = await getSession();
+  const { rincian, total } = session
+    ? await ambilKeranjang(session.user.id)
+    : { rincian: [], total: 0 };
+  const jumlah = rincian.reduce((n, r) => n + r.jumlah, 0);
   return (
     <div className="flex min-h-dvh flex-col pb-20 lg:pb-0">
-      <Header jumlahKeranjang={jumlahKeranjang} />
+      <Header jumlahKeranjang={jumlah} />
       {children}
       <Footer />
-      <NavBawah jumlahKeranjang={jumlahKeranjang} />
+      <BarKeranjang jumlah={jumlah} total={total} />
+      <NavBawah jumlahKeranjang={jumlah} />
     </div>
   );
 }
