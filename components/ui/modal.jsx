@@ -12,7 +12,6 @@ export function Modal({ judul, buka, onTutup, children }) {
   }, [buka]); 
  
   return ( 
-47 
     <dialog 
       ref={dialog} 
       onClose={onTutup} 
