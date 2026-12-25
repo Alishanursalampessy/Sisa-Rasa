@@ -1,36 +1,69 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+# Sisarasa
 
-## Getting Started
+Toko roti online dengan Promo Roti Pagi setiap hari pukul 06.00 sampai 09.00 WIB.
 
-First, run the development server:
+- Tim: [nama tim]
+- Live: https://[alamat-vercel].vercel.app
+- Mentor: [nama mentor]
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+## Anggota dan pembagian fitur
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+| Nama  | NPM   | Peran   | Fitur yang dipegang                                      |
+| ----- | ----- | ------- | -------------------------------------------------------- |
+| Caca  | [NPM] | Ketua   | Login, role, profil, buku alamat, kerangka toko          |
+| Cici  | [NPM] | Anggota | Beranda, menu, detail roti, ulasan, rekomendasi AI, test |
+| Naila | [NPM] | Anggota | Dashboard, CRUD roti dan kategori, promo, upload foto    |
+| Safa  | [NPM] | Anggota | Keranjang, checkout, pesanan, email, laporan PDF         |
 
-You can start editing the page by modifying `app/page.js`. The page auto-updates as you edit the file.
+## Akun demo
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+| Role    | Email           | Kata sandi     |
+| ------- | --------------- | -------------- |
+| Admin   | admin@demo.id   | AdminDemo123   |
+| Pembeli | pembeli@demo.id | PembeliDemo123 |
 
-## Learn More
+## Cara mencoba Promo Roti Pagi
 
-To learn more about Next.js, take a look at the following resources:
+Promo berlaku pukul 06.00 sampai sebelum 09.00 WIB. Di luar jam itu, masuk sebagai admin, buka Promo
+Roti Pagi di dashboard, lalu geser jam mulai dan jam selesai supaya mencakup jam sekarang. Kembalikan
+setelah selesai.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Teknologi
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Next.js 16 (App Router), React 19, Tailwind CSS 4, shadcn/ui, Prisma 7, PostgreSQL di Supabase,
+Better Auth, Zod, dan API Wilayah Indonesia.
 
-## Deploy on Vercel
+## ERD
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+![ERD Sisarasa](docs/erd.png)
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Cara menjalankan di lokal
+
+1. `npm ci`
+2. Salin `.env.example` menjadi `.env`, lalu isi nilainya.
+3. `npx prisma migrate deploy`
+4. `npm run db:seed`
+5. `npm run dev`, lalu buka http://localhost:3000
+   Perintah lain: `npm run lint`, `npm test`, dan `npm run test:e2e`.
+
+## REST API
+
+Koleksi Postman ada di `docs/sisarasa.postman_collection.json`. Resource utama adalah `/api/produk`
+(GET, POST, PATCH, DELETE, dan pencarian `?cari=`).
+
+## AI Log
+
+| Tanggal      | Anggota | Tool        | Untuk apa                           | File atau fitur |
+| ------------ | ------- | ----------- | ----------------------------------- | --------------- |
+| [2026-12-22] | [nama]  | [nama tool] | [misalnya: panduan dan contoh kode] | [lib/promo.js]  |
+
+## Fitur eksplorasi yang diklaim
+
+| Fitur                   | Pemilik | Lokasi kode                                        |
+| ----------------------- | ------- | -------------------------------------------------- |
+| Login Google            | Caca    | `lib/auth.js`, `components/akun/tombol-google.jsx` |
+| Automated test          | Cici    | `tests/`                                           |
+| Rekomendasi AI (Gemini) | Cici    | `lib/gemini.js`, `app/api/rekomendasi/route.js`    |
+| Upload foto roti        | Naila   | `lib/storage.js`, `app/api/upload/route.js`        |
+| Notifikasi email        | Safa    | `lib/email.js`                                     |
+| Laporan PDF             | Safa    | `lib/laporan-pdf.jsx`, `app/api/laporan/route.js`  |
