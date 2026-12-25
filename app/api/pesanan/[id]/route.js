@@ -1,5 +1,7 @@
+import { after } from "next/server"; 
 import { z } from "zod"; 
 import { gagal, parseId, validasi } from "@/lib/api"; 
+import { emailStatus } from "@/lib/email";
 import { PesananGagal, ubahStatus } from "@/lib/pesanan"; 
 import { prisma } from "@/lib/prisma"; 
 import { requireUser } from "@/lib/session"; 
@@ -46,6 +48,7 @@ ${LABEL[pesanan.status]} ke ${LABEL[status]}`);
  
   try { 
     const { user, ...data } = await ubahStatus(pesanan, status); 
+    after(() => emailStatus(user, data));
     return Response.json({ data: { ...data, pembeli: user.name } }); 
   } catch (e) { 
     if (e instanceof PesananGagal) return gagal(e.message); 
