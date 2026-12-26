@@ -52,18 +52,15 @@ Koleksi Postman ada di `docs/sisarasa.postman_collection.json`. Resource utama a
 (GET, POST, PATCH, DELETE, dan pencarian `?cari=`).
 
 ## AI Log
-
-| Tanggal      | Anggota | Tool        | Untuk apa                           | File atau fitur |
-| ------------ | ------- | ----------- | ----------------------------------- | --------------- |
-| [2026-12-22] | [nama]  | [nama tool] | [misalnya: panduan dan contoh kode] | [lib/promo.js]  |
-
+| Tanggal | Anggota | Tool | Untuk apa | File atau fitur |
+| --- | --- | --- | --- | --- |
+| [2026-12-22] | [nama] | [nama tool] | [misalnya: panduan dan contoh kode] | [lib/promo.js] |
 ## Fitur eksplorasi yang diklaim
-
-| Fitur                   | Pemilik | Lokasi kode                                        |
-| ----------------------- | ------- | -------------------------------------------------- |
-| Login Google            | Caca    | `lib/auth.js`, `components/akun/tombol-google.jsx` |
-| Automated test          | Cici    | `tests/`                                           |
-| Rekomendasi AI (Gemini) | Cici    | `lib/gemini.js`, `app/api/rekomendasi/route.js`    |
-| Upload foto roti        | Naila   | `lib/storage.js`, `app/api/upload/route.js`        |
-| Notifikasi email        | Safa    | `lib/email.js`                                     |
-| Laporan PDF             | Safa    | `lib/laporan-pdf.jsx`, `app/api/laporan/route.js`  |
+| Fitur | Pemilik | Lokasi kode |
+| --- | --- | --- |
+| Login Google | Caca | `lib/auth.js`, `components/akun/tombol-google.jsx` |
+| Automated test | Cici | `tests/` |
+| Rekomendasi AI (Gemini) | Cici | `lib/gemini.js`, `app/api/rekomendasi/route.js` |
+| Upload foto roti | Naila | `lib/storage.js`, `app/api/upload/route.js` |
+| Notifikasi email | Safa | `lib/email.js` |
+| Laporan PDF | Safa | `lib/laporan-pdf.jsx`, `app/api/laporan/route.js` |

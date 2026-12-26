@@ -9,4 +9,6 @@ export function JudulHalaman({ bagian, judul, keterangan, children }) {
       </div> 
       {children} 
     </div> 
+  );
+}
   )}
