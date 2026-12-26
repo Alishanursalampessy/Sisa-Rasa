@@ -1,4 +1,6 @@
+import { after } from "next/server"; 
 import { gagal, validasi } from "@/lib/api"; 
+import { emailPesananBaru } from "@/lib/email"; 
 import { buatPesanan, PesananGagal } from "@/lib/pesanan"; 
 import { prisma } from "@/lib/prisma"; 
 import { requireUser } from "@/lib/session"; 
@@ -25,6 +27,7 @@ export async function POST(request) {
   if (hasil.error) return hasil.error; 
   try { 
     const pesanan = await buatPesanan(user.id, hasil.data); 
+    after(() => emailPesananBaru(user, pesanan)); 
     return Response.json({ data: pesanan }, { status: 201 }); 
   } catch (e) { 
     if (e instanceof PesananGagal) return gagal(e.message); 
