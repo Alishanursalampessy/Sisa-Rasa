@@ -9,7 +9,7 @@ import { Pemberitahuan } from "@/components/ui/pemberitahuan";
 import { JudulHalaman } from "@/components/dashboard/judul-halaman"; 
  
 // modal: null, { aksi: "simpan" } untuk tambah, { aksi: "simpan", k } untuk ubah, { aksi: "hapus", k 
-} 
+
 export function KelolaKategori({ kategori }) { 
   const router = useRouter(); 
   const [cari, setCari] = useState(""); 
