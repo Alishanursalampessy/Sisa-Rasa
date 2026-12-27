@@ -27,7 +27,6 @@ function Baris({ isi, kepala }) {
 export function buatPdf(periode, laporan) { 
   return renderToBuffer( 
     <Document title="Laporan penjualan Sisarasa" language="id"> 
-140 
       <Page size="A4" style={gaya.halaman}> 
         <Text style={gaya.judul}>Laporan penjualan Sisarasa</Text> 
         <Text> 

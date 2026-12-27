@@ -14,8 +14,7 @@ export async function GET(request) {
   return new Response(pdf, { 
     headers: { 
       "Content-Type": "application/pdf", 
-      "Content-Disposition": `attachment; filename="laporan-sisarasa-${periode.dari}
-${periode.sampai}.pdf"`, 
+            "Content-Disposition": `attachment; filename="laporan-sisarasa-${periode.dari}-${periode.sampai}.pdf"`,
     }, 
   }); 
 } 
