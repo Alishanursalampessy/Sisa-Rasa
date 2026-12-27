@@ -127,11 +127,12 @@ model Alamat {
   id        Int      @id @default(autoincrement())
   label     String
   penerima  String
-  telepon   String
+  noHp      String   @map("telepon")
   provinsi  String
   kota      String
   kecamatan String
-  kodePos   String
+  kodePos   String?
+  utama     Boolean  @default(false)
   detail    String
   userId    String
   createdAt DateTime @default(now())
@@ -171,19 +172,21 @@ model ItemKeranjang {
 }
 
 model Pesanan {
-  id         Int           @id @default(autoincrement())
-  kode       String        @unique
-  status     StatusPesanan @default(DIBUAT)
-  total      Int
-  diskon     Int           @default(0)
-  ongkir     Int           @default(0)
-  alamatInfo String?
-  catatan    String?
-  userId     String
-  createdAt  DateTime      @default(now())
-  updatedAt  DateTime      @updatedAt
-  items      ItemPesanan[]
-  user       User          @relation(fields: [userId], references: [id], onDelete: Cascade)
+  id          Int           @id @default(autoincrement())
+  kode        String        @unique
+  status      StatusPesanan @default(DIBUAT)
+  metode      MetodePesanan @default(AMBIL_DI_TOKO)
+  subtotal    Int           @default(0)
+  totalDiskon Int           @default(0) @map("diskon")
+  total       Int
+  ongkir      Int           @default(0)
+  alamatKirim String?       @map("alamatInfo")
+  catatan     String?
+  userId      String
+  createdAt   DateTime      @default(now())
+  updatedAt   DateTime      @updatedAt
+  item        ItemPesanan[]
+  user        User          @relation(fields: [userId], references: [id], onDelete: Cascade)
 
   @@index([userId])
 }
@@ -214,4 +217,9 @@ enum StatusPesanan {
   SIAP_DIAMBIL
   SELESAI
   DIBATALKAN
+}
+
+enum MetodePesanan {
+  DIANTAR
+  AMBIL_DI_TOKO
 }

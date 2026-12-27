@@ -13,7 +13,7 @@ export default async function HalamanProfil() {
   return (
     <section className="kartu flex flex-col gap-4">
       <h1 className="font-heading text-3xl font-semibold">Profil saya</h1>
-      <FormProfil nama={user.name} email={user.email} noHp={alamat?.telepon} />
+      <FormProfil nama={user.name} email={user.email} noHp={alamat?.noHp} />
     </section>
   );
 }
