@@ -14,7 +14,7 @@ export default async function HalamanRiwayat() {
         where: { userId: user.id },
         orderBy: { id: "desc" },
         take: 50,
-        include: { items: { include: { produk: { select: { nama: true } } } } },
+        include: { item: { include: { produk: { select: { nama: true } } } } },
     });
 
     return (
@@ -46,7 +46,7 @@ export default async function HalamanRiwayat() {
 
                         <div className="flex justify-between gap-3">
                             <p className="text-muted-foreground">
-                                {p.items
+                                {p.item
                                     .map((i) => `${i.produk.nama} × ${i.jumlah}`)
                                     .join(", ")}
                                 <br />
