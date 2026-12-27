@@ -11,13 +11,13 @@ const AKUN = [
   },
   {
     name: "Alisha Salampessy",
-    email: "pembeli@gmail.com",
+    email: "pembeli@demo.id",
     password: "PembeliDemo123",
     role: "pembeli",
   },
   {
     name: "Naila Zalfa",
-    email: "naila@gmail.com",
+    email: "dina@demo.id",
     password: "PembeliDemo123",
     role: "pembeli",
   },
