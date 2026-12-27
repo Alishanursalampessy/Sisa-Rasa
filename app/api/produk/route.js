@@ -3,6 +3,7 @@ import { prisma } from "@/lib/prisma";
 import { tempelHarga } from "@/lib/promo"; 
 import { ambilPromo } from "@/lib/promo-db"; 
 import { getSession, requireAdmin } from "@/lib/session"; 
+import { urlFoto } from "@/lib/storage"; 
 import { skemaProduk } from "@/lib/validasi/produk"; 
  
 const PER_HALAMAN = 12; 
@@ -33,7 +34,13 @@ export async function GET(request) {
     prisma.produk.count({ where }), 
   ]); 
   return Response.json({ 
-    data: roti.map((r) => tempelHarga(r, promo)), 
+    data: roti.map((r) => { 
+      const rotiDenganHarga = tempelHarga(r, promo); 
+      if (r.fotoPath) { 
+        rotiDenganHarga.fotoUrl = urlFoto(r.fotoPath); 
+      } 
+      return rotiDenganHarga; 
+    }), 
     total, 
     halaman, 
     jumlahHalaman: Math.max(1, Math.ceil(total / PER_HALAMAN)), 
@@ -46,10 +53,11 @@ export async function POST(request) {
   if (error) return error; 
   const hasil = await validasi(skemaProduk, request); 
   if (hasil.error) return hasil.error; 
+  const data = { ...hasil.data, slug: slugify(hasil.data.nama) }; 
+  if (data.fotoPath) data.fotoUrl = urlFoto(data.fotoPath); 
   try { 
     const roti = await prisma.produk.create({ 
-      data: { ...hasil.data, slug: slugify(hasil.data.nama) }, 
-      include: { kategori: true }, 
+      data, 
     }); 
     return Response.json({ data: tempelHarga(roti, await ambilPromo()) }, { status: 201 }); 
   } catch (e) { 

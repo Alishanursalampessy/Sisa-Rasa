@@ -1,12 +1,21 @@
 "use client";
 
+import { useState } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useState } from "react";
 
 import { Button, kelasTombol } from "@/components/ui/button";
 import { Pemberitahuan } from "@/components/ui/pemberitahuan";
 import { kirimJson } from "@/lib/kirim";
+
+// Kirim foto ke /api/upload. Hasilnya { data: { fotoPath } } atau { error }.
+async function unggah(foto) {
+  const body = new FormData();
+  body.set("foto", foto);
+  const res = await fetch("/api/upload", { method: "POST", body }).catch(() => null);
+  return (await res?.json().catch(() => null)) ?? { error: "Foto gagal dikirim, coba lagi" };
+}
 
 export function FormRoti({ roti, kategori }) {
   const router = useRouter();
@@ -16,8 +25,17 @@ export function FormRoti({ roti, kategori }) {
   async function simpan(event) {
     event.preventDefault();
 
-    const isi = Object.fromEntries(new FormData(event.currentTarget));
+    const { foto, ...isi } = Object.fromEntries(new FormData(event.currentTarget));
     setProses(true);
+
+    if (foto.size > 0) {
+      const kiriman = await unggah(foto);
+      if (kiriman.error) {
+        setProses(false);
+        return setError(kiriman.error);
+      }
+      isi.fotoPath = kiriman.data.fotoPath;
+    }
 
     const hasil = await kirimJson(
       roti ? `/api/produk/${roti.id}` : "/api/produk",
@@ -144,7 +162,33 @@ export function FormRoti({ roti, kategori }) {
           </Link>
         </div>
       </section>
+
+      <section className="kartu flex h-fit flex-col gap-3 text-sm font-medium">
+        <h2 className="font-heading text-xl font-semibold">Foto roti</h2>
+        {roti?.fotoUrl && (
+          <div className="relative aspect-[3/2] overflow-hidden rounded-xl">
+            <Image
+              src={roti.fotoUrl}
+              alt={`Foto ${roti.nama} saat ini`}
+              fill
+              sizes="360px"
+              className="object-cover"
+            />
+          </div>
+        )}
+        <label className="flex flex-col gap-1.5">
+          {roti?.fotoUrl ? "Ganti foto" : "Pilih foto"}
+          <input
+            name="foto"
+            type="file"
+            accept="image/jpeg,image/png,image/webp"
+            className="isian"
+          />
+        </label>
+        <p className="text-xs text-muted-foreground">
+          JPG, PNG, atau WebP, maksimal 2 MB.
+        </p>
+      </section>
     </form>
   );
 }
-

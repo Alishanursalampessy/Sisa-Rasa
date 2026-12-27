@@ -13,8 +13,7 @@ export function MenuAkun({ nama, email }) {
     router.refresh();
   }
   return (
-    <aside className="order-last flex h-fit flex-col gap-3 rounded-2xl bg-secondary p-5 md:orderfirst">
-      <div>
+<aside className="order-last flex h-fit flex-col gap-3 rounded-2xl bg-secondary p-5 md:order-first">      <div>
         <p className="font-heading text-xl font-semibold">{nama}</p>
         <p className="text-sm break-all text-muted-foreground">{email}</p>
       </div>

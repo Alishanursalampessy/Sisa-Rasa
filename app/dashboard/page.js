@@ -1,11 +1,14 @@
 import Link from "next/link";
+
+import { JudulHalaman } from "@/components/dashboard/judul-halaman";
+import { LencanaStatus } from "@/components/pesanan/lencana-status";
+import { kelasTombol } from "@/components/ui/button";
 import { awalHariWIB, formatRupiah } from "@/lib/format";
 import { prisma } from "@/lib/prisma";
 import { dalamJamPromo, jamTampil } from "@/lib/promo";
 import { ambilPromo } from "@/lib/promo-db";
 import { wajibAdmin } from "@/lib/session";
-import { JudulHalaman } from "@/components/dashboard/judul-halaman";
-import { kelasTombol } from "@/components/ui/button";
+import { LABEL_METODE } from "@/lib/status";
 
 export const metadata = { title: "Ringkasan" };
 
@@ -44,7 +47,7 @@ function Batang({ label, daftar, semua, warna }) {
 
 export default async function HalamanRingkasan() {
   const user = await wajibAdmin();
-  const [promo, pesanan, menipis] = await Promise.all([
+  const [promo, pesanan, menipis, terbaru] = await Promise.all([
     ambilPromo(),
     prisma.pesanan.findMany({
       where: {
@@ -56,6 +59,11 @@ export default async function HalamanRingkasan() {
     prisma.produk.findMany({
       where: { status: "TERBIT", stok: { lte: BATAS_MENIPIS } },
       orderBy: { stok: "asc" },
+    }),
+    prisma.pesanan.findMany({
+      orderBy: { id: "desc" },
+      take: 5,
+      include: { user: { select: { name: true } } },
     }),
   ]);
 
@@ -164,6 +172,40 @@ export default async function HalamanRingkasan() {
           </Link>
         </section>
       </div>
+
+      <section className="kartu flex flex-col gap-3">
+        <div className="flex items-center justify-between gap-3">
+          <h2 className="font-heading text-xl font-semibold">Pesanan terbaru</h2>
+          <Link
+            href="/dashboard/pesanan"
+            className={kelasTombol({ variant: "outline", size: "sm" })}
+          >
+            Semua pesanan →
+          </Link>
+        </div>
+        {terbaru.length === 0 && (
+          <p className="text-sm text-muted-foreground">Belum ada pesanan.</p>
+        )}
+        <ul className="flex flex-col gap-2 text-sm">
+          {terbaru.map((p) => (
+            <li
+              key={p.id}
+              className="flex flex-wrap items-center justify-between gap-x-6 gap-y-1 rounded-lg bg-secondary px-3 py-2"
+            >
+              <Link
+                href={`/dashboard/pesanan/${p.id}`}
+                className="font-semibold hover:underline"
+              >
+                {p.kode}
+              </Link>
+              <span>{p.user.name}</span>
+              <span>{LABEL_METODE[p.metode]}</span>
+              <span>{formatRupiah(p.total)}</span>
+              <LencanaStatus status={p.status} />
+            </li>
+          ))}
+        </ul>
+      </section>
     </>
   );
 } 

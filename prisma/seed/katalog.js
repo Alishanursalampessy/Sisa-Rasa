@@ -21,7 +21,12 @@ const ROTI = [
   ["Brownies Panggang", "Kue", 38000, 9, "Brownies padat dengan kulit tipis yang renyah."],
 ];
 
-const BERFOTO = ["croissant-butter", "roti-tawar-gandum", "kukis-cokelat"];
+const BERFOTO = [
+  "roti-tawar-gandum", "roti-tawar-susu", "roti-sobek-cokelat", "cinnamon-roll",
+  "roti-srikaya", "roti-keju", "roti-abon", "baguette",
+  "croissant-butter", "pain-au-chocolat", "danish-buah", "donat-gula",
+  "bomboloni", "kukis-cokelat", "bolu-pisang", "brownies-panggang",
+];
 
 export async function seedKatalog() {
   const promo =
