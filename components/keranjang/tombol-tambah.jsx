@@ -23,33 +23,22 @@ export function TombolTambah({ produkId, stok, sudahLogin }) {
     setProses(true);
     setHasil(null);
 
-    try {
-      const respon = await kirimJson("/api/keranjang/tambah", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ produkId, jumlah: 1 }),
-      });
+    const respon = await kirimJson("/api/keranjang", "POST", {
+      produkId,
+      jumlah: 1,
+    });
 
-      setHasil({
-        jenis: "sukses",
-        pesan: respon?.pesan || "Produk berhasil ditambahkan ke keranjang",
-      });
-    } catch (error) {
-      setHasil({
-        jenis: "gagal",
-        pesan:
-          error?.pesan ||
-          error?.message ||
-          "Produk gagal ditambahkan ke keranjang",
-      });
-    } finally {
-      setProses(false);
-    }
+    setProses(false);
+    setHasil(respon);
+    if (!respon.error) router.refresh();
   }
 
   return (
     <div>
-      {hasil && <Pemberitahuan jenis={hasil.jenis} pesan={hasil.pesan} />}
+      <Pemberitahuan
+        error={hasil?.error}
+        sukses={hasil?.data && "Roti masuk ke keranjang"}
+      />
       <Button
         type="button"
         disabled={proses || stok <= 0}
