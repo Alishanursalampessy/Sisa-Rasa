@@ -20,7 +20,6 @@ export default async function HalamanBerhasil({ searchParams }) {
   return (
     <main className="wadah flex flex-1 flex-col gap-5 py-8">
       <div>
-        <p className="label-kecil">03 / Pesan roti</p>
         <h1 className="font-heading text-4xl font-semibold">
           Pesanan berhasil dibuat.
         </h1>

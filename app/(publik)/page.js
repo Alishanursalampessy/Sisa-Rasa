@@ -16,16 +16,12 @@ export default async function Beranda() {
       <section className="flex flex-col gap-4">
         <div className="flex flex-wrap items-end justify-between gap-3">
           <div>
-            <p className="label-kecil">02 / Dari oven</p>
             <h2 className="font-heading text-3xl font-semibold">
               Favorit pagi ini
             </h2>
           </div>
 
-          <Link
-            href="/menu"
-            className={kelasTombol({ variant: "outline" })}
-          >
+          <Link href="/menu" className={kelasTombol({ variant: "outline" })}>
             Lihat semua menu→
           </Link>
         </div>
@@ -39,10 +35,7 @@ export default async function Beranda() {
         <h2 className="font-heading text-xl font-semibold">
           Dari oven kami di Bandung.
         </h2>
-        <Link
-          href="/tentang"
-          className={kelasTombol({ variant: "outline" })}
-        >
+        <Link href="/tentang" className={kelasTombol({ variant: "outline" })}>
           Kenali toko→
         </Link>
       </section>
