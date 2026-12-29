@@ -52,7 +52,6 @@ className="isian" />
           <div className="grid grid-cols-2 gap-4 xl:grid-cols-4"> 
             {kartu.map(([label, nilai]) => ( 
               <div key={label} className="kartu"> 
-139 
                 <p className="text-sm text-muted-foreground">{label}</p> 
                 <p className="font-heading text-2xl font-semibold">{nilai}</p> 
               </div> 

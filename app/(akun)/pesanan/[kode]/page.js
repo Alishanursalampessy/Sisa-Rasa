@@ -24,7 +24,6 @@ export default async function HalamanLacak({ params }) {
   return (
     <main className="wadah flex flex-1 flex-col gap-5 py-8">
       <div>
-        <p className="label-kecil">Pesanan / Detail</p>
         <h1 className="font-heading text-4xl font-semibold">Lacak pesanan</h1>
         <p className="mt-1 text-muted-foreground">
           Pantau persiapan rotimu di sini.

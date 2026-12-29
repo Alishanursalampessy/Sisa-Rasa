@@ -15,7 +15,6 @@ export default async function HalamanTentang() {
   return (
     <main className="wadah flex flex-1 flex-col gap-5 py-8">
       <div>
-        <p className="label-kecil">Kenali Sisarasa</p>
         <h1 className="font-heading text-4xl font-semibold">
           Roti untuk setiap pagi
         </h1>
