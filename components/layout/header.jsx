@@ -2,6 +2,8 @@ import Link from "next/link";
 import { getSession } from "@/lib/session";
 import { TautanMenu } from "@/components/layout/tautan-menu";
 import { PenandaPromo } from "@/components/promo/penanda-promo";
+import { Logo } from "@/components/layout/logo";
+
 const kelas = "rounded-lg px-3 py-2 text-sm font-semibold hover:bg-secondary";
 // Logo di semua layar. Menu hanya tampil di desktop, HP dan tablet memakai NavBawah.
 export async function Header({ jumlahKeranjang }) {
@@ -10,12 +12,7 @@ export async function Header({ jumlahKeranjang }) {
   return (
     <header className="bg-card">
       <div className="wadah grid h-16 grid-cols-[auto_1fr_auto] items-center gap-4">
-        <Link href="/" className="flex items-baseline gap-2">
-          <span className="font-heading text-2xl font-semibold">Sisarasa.</span>
-          <span className="hidden text-[10px] font-semibold tracking-wide text-primary uppercase sm:inline">
-            Toko roti
-          </span>
-        </Link>
+        <Logo />
 
         <div className="justify-self-center">
           <PenandaPromo />
@@ -35,7 +32,12 @@ export async function Header({ jumlahKeranjang }) {
           </nav>
           <nav aria-label="Menu akun" className="ml-1 flex gap-1">
             <TautanMenu href="/keranjang" className={kelas}>
-              Keranjang{jumlahKeranjang > 0 && ` (${jumlahKeranjang})`}
+              Keranjang
+              {jumlahKeranjang > 0 && (
+                <span key={jumlahKeranjang} className="letup">
+                  &nbsp;({jumlahKeranjang})
+                </span>
+              )}
             </TautanMenu>
             <TautanMenu href="/pesanan" className={kelas}>
               Pesanan

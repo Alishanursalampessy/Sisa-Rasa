@@ -32,7 +32,10 @@ export function NavBawah({ jumlahKeranjang }) {
             <Ikon size={20} strokeWidth={1.75} aria-hidden />
             {label}
             {href === "/keranjang" && jumlahKeranjang > 0 && (
-              <span className="absolute top-0 right-1/4 min-w-5 rounded-full bg-primary px-1 text-center text-[10px] leading-5 text-primary-foreground">
+              <span
+                key={jumlahKeranjang}
+                className="letup absolute top-0 right-1/4 min-w-5 rounded-full bg-primary px-1 text-center text-[10px] leading-5 text-primary-foreground"
+              >
                 {jumlahKeranjang}
               </span>
             )}
