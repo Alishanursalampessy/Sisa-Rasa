@@ -81,3 +81,45 @@ body {
 @utility label-kecil {
   @apply text-xs font-semibold tracking-wide text-promo-teks uppercase;
 }
+
+/* ===== Animasi ===== */
+/* Hanya berjalan jika pengguna tidak meminta "kurangi gerakan". */
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes muncul-naik {
+    from { opacity: 0; translate: 0 16px; }
+  }
+  @keyframes zoom-pelan {
+    from { scale: 1.12; }
+  }
+  @keyframes letup {
+    50% { scale: 1.4; }
+  }
+
+  /* Logo berputar sedikit saat disentuh kursor */
+  .logo-ikon { transition: rotate 0.3s, scale 0.3s; }
+  .logo:hover .logo-ikon { rotate: -8deg; scale: 1.08; }
+
+  /* Banner: teks muncul bergantian, foto mengecil pelan */
+  .banner-teks > * { animation: muncul-naik 0.6s ease-out backwards; }
+  .banner-teks > :nth-child(2) { animation-delay: 0.12s; }
+  .banner-teks > :nth-child(3) { animation-delay: 0.24s; }
+  .banner-teks > :nth-child(4) { animation-delay: 0.36s; }
+  .banner-foto { animation: zoom-pelan 2.5s ease-out; }
+
+  /* Kartu roti muncul satu per satu dan terangkat saat hover */
+  .kartu-roti {
+    animation: muncul-naik 0.5s ease-out backwards;
+    transition: transform 0.25s, box-shadow 0.25s;
+  }
+  .kartu-roti:nth-child(3n + 2) { animation-delay: 0.1s; }
+  .kartu-roti:nth-child(3n + 3) { animation-delay: 0.2s; }
+  .kartu-roti:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 12px 24px rgb(59 38 27 / 0.14);
+  }
+  .kartu-roti img { transition: scale 0.4s; }
+  .kartu-roti:hover img { scale: 1.07; }
+
+  /* Angka keranjang meletup saat jumlahnya berubah */
+  .letup { display: inline-block; animation: letup 0.4s ease-out; }
+}

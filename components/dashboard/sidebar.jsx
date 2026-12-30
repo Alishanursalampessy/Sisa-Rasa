@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 
 import { cn } from "@/lib/utils";
+import { Logo } from "@/components/layout/logo";
 
 const menu = [
   ["/dashboard", "Ringkasan"],
@@ -22,11 +23,9 @@ export function Sidebar() {
       className="flex shrink-0 flex-col gap-4 bg-kopi p-4 text-primary-foreground lg:sticky lg:top-0 lg:h-dvh lg:w-60 lg:p-5"
     >
       <div>
-        <Link href="/dashboard" className="font-heading text-2xl font-semibold">
-          sisarasa.
-        </Link>
-        <p className="text-[10px] font-semibold uppercase tracking-wide text-butter">
-          Toko roti / Admin
+        <Logo href="/dashboard" terang />
+        <p className="mt-1 text-[10px] font-semibold uppercase tracking-wide text-butter">
+          Panel admin
         </p>
       </div>
 
