@@ -1,0 +1,1344 @@
+{
+ "info": {
+  "name": "Sisarasa API",
+  "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+ },
+ "variable": [
+  {
+   "key": "baseUrl",
+   "value": "http://localhost:3000"
+  }
+ ],
+ "item": [
+  {
+   "name": "1. Publik (tanpa login)",
+   "item": [
+    {
+     "name": "Daftar roti",
+     "request": {
+      "method": "GET",
+      "header": [
+       {
+        "key": "Origin",
+        "value": "{{baseUrl}}"
+       }
+      ],
+      "url": "{{baseUrl}}/api/produk?halaman=1"
+     },
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "pm.test('Status 200', () => pm.response.to.have.status(200));",
+         "if (pm.response.code === 200) { const j = pm.response.json(); const v = (j.data.find(r => r.stok > 1) || {}).id; if (v !== undefined) pm.collectionVariables.set('produkId', v); }"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "name": "Cari roti",
+     "request": {
+      "method": "GET",
+      "header": [
+       {
+        "key": "Origin",
+        "value": "{{baseUrl}}"
+       }
+      ],
+      "url": "{{baseUrl}}/api/produk?cari=roti"
+     },
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "pm.test('Status 200', () => pm.response.to.have.status(200));"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "name": "Detail roti",
+     "request": {
+      "method": "GET",
+      "header": [
+       {
+        "key": "Origin",
+        "value": "{{baseUrl}}"
+       }
+      ],
+      "url": "{{baseUrl}}/api/produk/{{produkId}}"
+     },
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "pm.test('Status 200', () => pm.response.to.have.status(200));"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "name": "Daftar kategori",
+     "request": {
+      "method": "GET",
+      "header": [
+       {
+        "key": "Origin",
+        "value": "{{baseUrl}}"
+       }
+      ],
+      "url": "{{baseUrl}}/api/kategori"
+     },
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "pm.test('Status 200', () => pm.response.to.have.status(200));",
+         "if (pm.response.code === 200) { const j = pm.response.json(); const v = j.data[0]?.id; if (v !== undefined) pm.collectionVariables.set('kategoriId', v); }"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "name": "Detail kategori",
+     "request": {
+      "method": "GET",
+      "header": [
+       {
+        "key": "Origin",
+        "value": "{{baseUrl}}"
+       }
+      ],
+      "url": "{{baseUrl}}/api/kategori/{{kategoriId}}"
+     },
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "pm.test('Status 200', () => pm.response.to.have.status(200));"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "name": "Info promo",
+     "request": {
+      "method": "GET",
+      "header": [
+       {
+        "key": "Origin",
+        "value": "{{baseUrl}}"
+       }
+      ],
+      "url": "{{baseUrl}}/api/promo"
+     },
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "pm.test('Status 200', () => pm.response.to.have.status(200));",
+         "if (pm.response.code === 200) { const j = pm.response.json(); const v = j.data?.id; if (v !== undefined) pm.collectionVariables.set('promoId', v); }"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "name": "Ulasan roti",
+     "request": {
+      "method": "GET",
+      "header": [
+       {
+        "key": "Origin",
+        "value": "{{baseUrl}}"
+       }
+      ],
+      "url": "{{baseUrl}}/api/ulasan?produkId={{produkId}}"
+     },
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "pm.test('Status 200', () => pm.response.to.have.status(200));"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "name": "GAGAL: pesanan tanpa login (jalankan sebelum login)",
+     "request": {
+      "method": "GET",
+      "header": [
+       {
+        "key": "Origin",
+        "value": "{{baseUrl}}"
+       }
+      ],
+      "url": "{{baseUrl}}/api/pesanan"
+     },
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "pm.test('Status 401', () => pm.response.to.have.status(401));"
+        ]
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "2. Pembeli",
+   "item": [
+    {
+     "name": "Login pembeli",
+     "request": {
+      "method": "POST",
+      "header": [
+       {
+        "key": "Origin",
+        "value": "{{baseUrl}}"
+       },
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "url": "{{baseUrl}}/api/auth/sign-in/email",
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"email\": \"pembeli@demo.id\",\n  \"password\": \"PembeliDemo123\"\n}",
+       "options": {
+        "raw": {
+         "language": "json"
+        }
+       }
+      }
+     },
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "pm.test('Status 200', () => pm.response.to.have.status(200));"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "name": "Tambah alamat",
+     "request": {
+      "method": "POST",
+      "header": [
+       {
+        "key": "Origin",
+        "value": "{{baseUrl}}"
+       },
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "url": "{{baseUrl}}/api/alamat",
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"label\": \"Rumah\",\n  \"penerima\": \"Pembeli Demo\",\n  \"noHp\": \"081234567890\",\n  \"provinsi\": \"Jawa Barat\",\n  \"kota\": \"Kota Bandung\",\n  \"kecamatan\": \"Coblong\",\n  \"detail\": \"Jl. Dipatiukur No. 40\"\n}",
+       "options": {
+        "raw": {
+         "language": "json"
+        }
+       }
+      }
+     },
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "pm.test('Status 201', () => pm.response.to.have.status(201));",
+         "if (pm.response.code === 201) { const j = pm.response.json(); const v = j.data.id; if (v !== undefined) pm.collectionVariables.set('alamatId', v); }"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "name": "Daftar alamat",
+     "request": {
+      "method": "GET",
+      "header": [
+       {
+        "key": "Origin",
+        "value": "{{baseUrl}}"
+       }
+      ],
+      "url": "{{baseUrl}}/api/alamat"
+     },
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "pm.test('Status 200', () => pm.response.to.have.status(200));"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "name": "Detail alamat",
+     "request": {
+      "method": "GET",
+      "header": [
+       {
+        "key": "Origin",
+        "value": "{{baseUrl}}"
+       }
+      ],
+      "url": "{{baseUrl}}/api/alamat/{{alamatId}}"
+     },
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "pm.test('Status 200', () => pm.response.to.have.status(200));"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "name": "Ubah alamat",
+     "request": {
+      "method": "PATCH",
+      "header": [
+       {
+        "key": "Origin",
+        "value": "{{baseUrl}}"
+       },
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "url": "{{baseUrl}}/api/alamat/{{alamatId}}",
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"label\": \"Kos\"\n}",
+       "options": {
+        "raw": {
+         "language": "json"
+        }
+       }
+      }
+     },
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "pm.test('Status 200', () => pm.response.to.have.status(200));"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "name": "Tambah ke keranjang",
+     "request": {
+      "method": "POST",
+      "header": [
+       {
+        "key": "Origin",
+        "value": "{{baseUrl}}"
+       },
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "url": "{{baseUrl}}/api/keranjang",
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"produkId\": {{produkId}},\n  \"jumlah\": 1\n}",
+       "options": {
+        "raw": {
+         "language": "json"
+        }
+       }
+      }
+     },
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "pm.test('Status 201', () => pm.response.to.have.status(201));"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "name": "Lihat keranjang",
+     "request": {
+      "method": "GET",
+      "header": [
+       {
+        "key": "Origin",
+        "value": "{{baseUrl}}"
+       }
+      ],
+      "url": "{{baseUrl}}/api/keranjang"
+     },
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "pm.test('Status 200', () => pm.response.to.have.status(200));"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "name": "Ubah jumlah",
+     "request": {
+      "method": "PATCH",
+      "header": [
+       {
+        "key": "Origin",
+        "value": "{{baseUrl}}"
+       },
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "url": "{{baseUrl}}/api/keranjang/{{produkId}}",
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"jumlah\": 2\n}",
+       "options": {
+        "raw": {
+         "language": "json"
+        }
+       }
+      }
+     },
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "pm.test('Status 200', () => pm.response.to.have.status(200));"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "name": "Hapus dari keranjang",
+     "request": {
+      "method": "DELETE",
+      "header": [
+       {
+        "key": "Origin",
+        "value": "{{baseUrl}}"
+       }
+      ],
+      "url": "{{baseUrl}}/api/keranjang/{{produkId}}"
+     },
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "pm.test('Status 200', () => pm.response.to.have.status(200));"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "name": "Tambah lagi untuk checkout",
+     "request": {
+      "method": "POST",
+      "header": [
+       {
+        "key": "Origin",
+        "value": "{{baseUrl}}"
+       },
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "url": "{{baseUrl}}/api/keranjang",
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"produkId\": {{produkId}},\n  \"jumlah\": 1\n}",
+       "options": {
+        "raw": {
+         "language": "json"
+        }
+       }
+      }
+     },
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "pm.test('Status 201', () => pm.response.to.have.status(201));"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "name": "Checkout",
+     "request": {
+      "method": "POST",
+      "header": [
+       {
+        "key": "Origin",
+        "value": "{{baseUrl}}"
+       },
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "url": "{{baseUrl}}/api/pesanan",
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"metode\": \"AMBIL_DI_TOKO\",\n  \"catatan\": \"Tes Postman\"\n}",
+       "options": {
+        "raw": {
+         "language": "json"
+        }
+       }
+      }
+     },
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "pm.test('Status 201', () => pm.response.to.have.status(201));",
+         "if (pm.response.code === 201) { const j = pm.response.json(); const v = j.data.id; if (v !== undefined) pm.collectionVariables.set('pesananId', v); }"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "name": "Daftar pesanan",
+     "request": {
+      "method": "GET",
+      "header": [
+       {
+        "key": "Origin",
+        "value": "{{baseUrl}}"
+       }
+      ],
+      "url": "{{baseUrl}}/api/pesanan"
+     },
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "pm.test('Status 200', () => pm.response.to.have.status(200));"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "name": "Detail pesanan",
+     "request": {
+      "method": "GET",
+      "header": [
+       {
+        "key": "Origin",
+        "value": "{{baseUrl}}"
+       }
+      ],
+      "url": "{{baseUrl}}/api/pesanan/{{pesananId}}"
+     },
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "pm.test('Status 200', () => pm.response.to.have.status(200));"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "name": "Rekomendasi AI (butuh GEMINI_API_KEY)",
+     "request": {
+      "method": "POST",
+      "header": [
+       {
+        "key": "Origin",
+        "value": "{{baseUrl}}"
+       }
+      ],
+      "url": "{{baseUrl}}/api/rekomendasi"
+     },
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "pm.test('Status 200', () => pm.response.to.have.status(200));"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "name": "GAGAL: pembeli buka laporan",
+     "request": {
+      "method": "GET",
+      "header": [
+       {
+        "key": "Origin",
+        "value": "{{baseUrl}}"
+       }
+      ],
+      "url": "{{baseUrl}}/api/laporan"
+     },
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "pm.test('Status 403', () => pm.response.to.have.status(403));"
+        ]
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "3. Admin",
+   "item": [
+    {
+     "name": "Login admin",
+     "request": {
+      "method": "POST",
+      "header": [
+       {
+        "key": "Origin",
+        "value": "{{baseUrl}}"
+       },
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "url": "{{baseUrl}}/api/auth/sign-in/email",
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"email\": \"admin@demo.id\",\n  \"password\": \"AdminDemo123\"\n}",
+       "options": {
+        "raw": {
+         "language": "json"
+        }
+       }
+      }
+     },
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "pm.test('Status 200', () => pm.response.to.have.status(200));"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "name": "Ubah status: DIPROSES",
+     "request": {
+      "method": "PATCH",
+      "header": [
+       {
+        "key": "Origin",
+        "value": "{{baseUrl}}"
+       },
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "url": "{{baseUrl}}/api/pesanan/{{pesananId}}",
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"status\": \"DIPROSES\"\n}",
+       "options": {
+        "raw": {
+         "language": "json"
+        }
+       }
+      }
+     },
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "pm.test('Status 200', () => pm.response.to.have.status(200));"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "name": "Ubah status: SIAP_DIAMBIL",
+     "request": {
+      "method": "PATCH",
+      "header": [
+       {
+        "key": "Origin",
+        "value": "{{baseUrl}}"
+       },
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "url": "{{baseUrl}}/api/pesanan/{{pesananId}}",
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"status\": \"SIAP_DIAMBIL\"\n}",
+       "options": {
+        "raw": {
+         "language": "json"
+        }
+       }
+      }
+     },
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "pm.test('Status 200', () => pm.response.to.have.status(200));"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "name": "Ubah status: SELESAI",
+     "request": {
+      "method": "PATCH",
+      "header": [
+       {
+        "key": "Origin",
+        "value": "{{baseUrl}}"
+       },
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "url": "{{baseUrl}}/api/pesanan/{{pesananId}}",
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"status\": \"SELESAI\"\n}",
+       "options": {
+        "raw": {
+         "language": "json"
+        }
+       }
+      }
+     },
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "pm.test('Status 200', () => pm.response.to.have.status(200));"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "name": "Tambah kategori",
+     "request": {
+      "method": "POST",
+      "header": [
+       {
+        "key": "Origin",
+        "value": "{{baseUrl}}"
+       },
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "url": "{{baseUrl}}/api/kategori",
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"nama\": \"Tes {{$timestamp}}\"\n}",
+       "options": {
+        "raw": {
+         "language": "json"
+        }
+       }
+      }
+     },
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "pm.test('Status 201', () => pm.response.to.have.status(201));",
+         "if (pm.response.code === 201) { const j = pm.response.json(); const v = j.data.id; if (v !== undefined) pm.collectionVariables.set('kategoriBaru', v); }"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "name": "Ubah kategori",
+     "request": {
+      "method": "PATCH",
+      "header": [
+       {
+        "key": "Origin",
+        "value": "{{baseUrl}}"
+       },
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "url": "{{baseUrl}}/api/kategori/{{kategoriBaru}}",
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"nama\": \"Tes Ubah {{$timestamp}}\"\n}",
+       "options": {
+        "raw": {
+         "language": "json"
+        }
+       }
+      }
+     },
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "pm.test('Status 200', () => pm.response.to.have.status(200));"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "name": "Upload foto (pilih file di Body)",
+     "request": {
+      "method": "POST",
+      "header": [
+       {
+        "key": "Origin",
+        "value": "{{baseUrl}}"
+       }
+      ],
+      "url": "{{baseUrl}}/api/upload",
+      "body": {
+       "mode": "formdata",
+       "formdata": [
+        {
+         "key": "foto",
+         "type": "file",
+         "src": []
+        }
+       ]
+      }
+     },
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "pm.test('Status 201', () => pm.response.to.have.status(201));"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "name": "Tambah roti",
+     "request": {
+      "method": "POST",
+      "header": [
+       {
+        "key": "Origin",
+        "value": "{{baseUrl}}"
+       },
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "url": "{{baseUrl}}/api/produk",
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"nama\": \"Roti Tes {{$timestamp}}\",\n  \"deskripsi\": \"Roti percobaan\",\n  \"harga\": 15000,\n  \"stok\": 5,\n  \"kategoriId\": {{kategoriBaru}}\n}",
+       "options": {
+        "raw": {
+         "language": "json"
+        }
+       }
+      }
+     },
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "pm.test('Status 201', () => pm.response.to.have.status(201));",
+         "if (pm.response.code === 201) { const j = pm.response.json(); const v = j.data.id; if (v !== undefined) pm.collectionVariables.set('produkBaru', v); }"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "name": "Ubah roti",
+     "request": {
+      "method": "PATCH",
+      "header": [
+       {
+        "key": "Origin",
+        "value": "{{baseUrl}}"
+       },
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "url": "{{baseUrl}}/api/produk/{{produkBaru}}",
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"harga\": 17000\n}",
+       "options": {
+        "raw": {
+         "language": "json"
+        }
+       }
+      }
+     },
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "pm.test('Status 200', () => pm.response.to.have.status(200));"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "name": "Hapus roti",
+     "request": {
+      "method": "DELETE",
+      "header": [
+       {
+        "key": "Origin",
+        "value": "{{baseUrl}}"
+       }
+      ],
+      "url": "{{baseUrl}}/api/produk/{{produkBaru}}"
+     },
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "pm.test('Status 200', () => pm.response.to.have.status(200));"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "name": "Hapus kategori",
+     "request": {
+      "method": "DELETE",
+      "header": [
+       {
+        "key": "Origin",
+        "value": "{{baseUrl}}"
+       }
+      ],
+      "url": "{{baseUrl}}/api/kategori/{{kategoriBaru}}"
+     },
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "pm.test('Status 200', () => pm.response.to.have.status(200));"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "name": "Ubah promo",
+     "request": {
+      "method": "PATCH",
+      "header": [
+       {
+        "key": "Origin",
+        "value": "{{baseUrl}}"
+       },
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "url": "{{baseUrl}}/api/promo/{{promoId}}",
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"jamMulai\": \"06:00\",\n  \"jamSelesai\": \"09:00\"\n}",
+       "options": {
+        "raw": {
+         "language": "json"
+        }
+       }
+      }
+     },
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "pm.test('Status 200', () => pm.response.to.have.status(200));"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "name": "Laporan PDF",
+     "request": {
+      "method": "GET",
+      "header": [
+       {
+        "key": "Origin",
+        "value": "{{baseUrl}}"
+       }
+      ],
+      "url": "{{baseUrl}}/api/laporan"
+     },
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "pm.test('Status 200', () => pm.response.to.have.status(200));"
+        ]
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "4. Ulasan (setelah pesanan SELESAI)",
+   "item": [
+    {
+     "name": "Login pembeli lagi",
+     "request": {
+      "method": "POST",
+      "header": [
+       {
+        "key": "Origin",
+        "value": "{{baseUrl}}"
+       },
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "url": "{{baseUrl}}/api/auth/sign-in/email",
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"email\": \"pembeli@demo.id\",\n  \"password\": \"PembeliDemo123\"\n}",
+       "options": {
+        "raw": {
+         "language": "json"
+        }
+       }
+      }
+     },
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "pm.test('Status 200', () => pm.response.to.have.status(200));"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "name": "Tambah ulasan",
+     "request": {
+      "method": "POST",
+      "header": [
+       {
+        "key": "Origin",
+        "value": "{{baseUrl}}"
+       },
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "url": "{{baseUrl}}/api/ulasan",
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"produkId\": {{produkId}},\n  \"rating\": 5,\n  \"isi\": \"Enak\"\n}",
+       "options": {
+        "raw": {
+         "language": "json"
+        }
+       }
+      }
+     },
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "pm.test('Status 201', () => pm.response.to.have.status(201));",
+         "if (pm.response.code === 201) { const j = pm.response.json(); const v = j.data.id; if (v !== undefined) pm.collectionVariables.set('ulasanId', v); }"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "name": "Ubah ulasan",
+     "request": {
+      "method": "PATCH",
+      "header": [
+       {
+        "key": "Origin",
+        "value": "{{baseUrl}}"
+       },
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "url": "{{baseUrl}}/api/ulasan/{{ulasanId}}",
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"rating\": 4\n}",
+       "options": {
+        "raw": {
+         "language": "json"
+        }
+       }
+      }
+     },
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "pm.test('Status 200', () => pm.response.to.have.status(200));"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "name": "Hapus ulasan",
+     "request": {
+      "method": "DELETE",
+      "header": [
+       {
+        "key": "Origin",
+        "value": "{{baseUrl}}"
+       }
+      ],
+      "url": "{{baseUrl}}/api/ulasan/{{ulasanId}}"
+     },
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "pm.test('Status 200', () => pm.response.to.have.status(200));"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "name": "Hapus alamat",
+     "request": {
+      "method": "DELETE",
+      "header": [
+       {
+        "key": "Origin",
+        "value": "{{baseUrl}}"
+       }
+      ],
+      "url": "{{baseUrl}}/api/alamat/{{alamatId}}"
+     },
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "pm.test('Status 200', () => pm.response.to.have.status(200));"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "name": "Cek sesi",
+     "request": {
+      "method": "GET",
+      "header": [
+       {
+        "key": "Origin",
+        "value": "{{baseUrl}}"
+       }
+      ],
+      "url": "{{baseUrl}}/api/auth/get-session"
+     },
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "pm.test('Status 200', () => pm.response.to.have.status(200));"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "name": "Logout",
+     "request": {
+      "method": "POST",
+      "header": [
+       {
+        "key": "Origin",
+        "value": "{{baseUrl}}"
+       },
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "url": "{{baseUrl}}/api/auth/sign-out",
+      "body": {
+       "mode": "raw",
+       "raw": "{}",
+       "options": {
+        "raw": {
+         "language": "json"
+        }
+       }
+      }
+     },
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "pm.test('Status 200', () => pm.response.to.have.status(200));"
+        ]
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
